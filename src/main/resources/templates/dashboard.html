@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Spring Security Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background-color: #f8f9fa;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .nav-links a {
+            padding: 0.5rem 1rem;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .nav-links a:hover {
+            background-color: #0056b3;
+        }
+        .logout-btn {
+            padding: 0.5rem 1rem;
+            background-color: #dc3545;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+        .user-info {
+            background-color: #e7f3ff;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Spring Security Demo Dashboard</h1>
+            <a href="/logout" class="logout-btn">Đăng xuất</a>
+        </div>
+        
+        <div class="success">
+            ✅ <strong>Thành công!</strong> Bạn đã truy cập được trang /hello với .permitAll()
+        </div>
+        
+        <div class="user-info">
+            <h3>Thông tin cấu hình:</h3>
+            <p><strong>Endpoint /hello:</strong> permitAll() - Không cần authentication</p>
+            <p><strong>Endpoint /customer/**:</strong> authenticated() - Cần authentication</p>
+            <p><strong>Endpoint /users/**:</strong> authenticated() - Cần authentication</p>
+            <p><strong>Authentication Source:</strong> MySQL Database (thay vì in-memory)</p>
+            <p><strong>Conversion Layer:</strong> UserInfo → UserInfoUserDetails</p>
+            <p><strong>Login Users:</strong> admin/123 (ADMIN), editor/123 (EDITOR), creator/123 (CREATOR), user/123 (USER)</p>
+            <p><strong>Tables:</strong> user_info, customers (tự động tạo và insert data)</p>
+        </div>
+        
+        <div class="nav-links">
+            <a href="/hello">Hello (Public)</a>
+            <a href="/customer/all">All Customers</a>
+            <a href="/users/all">All Users (UserInfo)</a>
+            <a href="/jwt-test">🔐 JWT Test Page</a>
+        </div>
+        
+        <div class="nav-links">
+            <h5>🔐 Test Role-based Authorization:</h5>
+            <a href="/new" class="btn btn-success">📝 New (ADMIN, CREATOR)</a>
+            <a href="/edit/1" class="btn btn-warning">✏️ Edit (ADMIN, EDITOR)</a>
+            <a href="/delete/1" class="btn btn-danger">🗑️ Delete (ADMIN only)</a>
+        </div>
+        
+        <div>
+            <h3>API Endpoints với Database:</h3>
+            <ul>
+                <li><strong>/hello</strong> - Public access (.permitAll())</li>
+                <li><strong>/customer/all</strong> - Lấy tất cả customers từ MySQL database</li>
+                <li><strong>/customer/{code}</strong> - Lấy customer theo code từ database</li>
+            </ul>
+            
+            <h4>🔐 Spring Security 6 + JWT + Role-based Authorization:</h4>
+            <ol>
+                <li>✅ Setup MySQL database theo hướng dẫn DATABASE_SETUP.md</li>
+                <li>✅ UserInfo Entity - Lưu users trong database</li>
+                <li>✅ UserInfoUserDetails - Convert UserInfo → UserDetails</li>
+                <li>✅ UserServiceImpl - implements UserDetailsService</li>
+                <li>🔑 <strong>JWT Authentication:</strong> Stateless token-based auth</li>
+                <li>🛡️ <strong>Role-based Access Control:</strong> ADMIN, EDITOR, CREATOR, USER</li>
+                <li>🧪 <strong>JWT Test Page:</strong> Interactive API testing interface</li>
+            </ol>
+            
+            <h4>Database Information:</h4>
+            <p><strong>Database:</strong> springb3_security6</p>
+            <p><strong>Table:</strong> customers</p>
+            <p><strong>Sample Data:</strong> 3 customers tự động được tạo</p>
+        </div>
+    </div>
+</body>
+</html>
